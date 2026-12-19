@@ -3,6 +3,9 @@
 > 写给自己做聊天前端、套壳 App、Agent 客户端的人。尽量说人话，小白也能跟上；每节先讲大白话，再给细节和代码。
 > 适用：长系统提示词、几十个工具、几百条历史、还开了上下文压缩和窗口限制的真实聊天 App——就是缓存最容易断的那种。
 
+**TL;DR (English):** Prompt caching for self-built chat frontends, from a real Android app with long system prompts, 63 tools, hundreds of messages, context compression and a sliding window. The core idea is sticky projection, or epoch freeze: let compression, window drops and pruning happen in batches, then replay the sent history byte-for-byte and only append at the tail. Measured cache hit rate went from 35.9% to mostly 95%+ after the first cold start, across several providers. Inside: why chat apps keep breaking their own prefix, provider rules including Claude breakpoint layout, the epoch design, per-step diagnostics, and sanitized Kotlin snippets. The full tutorial is in Chinese.
+
+
 **一句话结论：缓存不命中，通常不是模型的问题，是你的前端每轮都在偷偷改历史。把「发出去的那份历史」冻住，除了第一次要新建缓存，接下来命中率基本都能在 95% 以上。**
 
 - **问题** — 压缩、滑窗、工具预算、只留最新图片，每轮都在改历史中间，前缀每轮变样
@@ -25,8 +28,10 @@
 | 改之前，无工具的普通聊天轮 | 最高只有 28.9% |
 | 改之后，中转站日常聊天 | 多数 **96.5% – 99.6%** |
 | 改之后，OpenRouter 上的 GLM | **96.5%** |
-| 改之后，DeepSeek 官方 | 图中大半是缓存命中（见下） |
-（注：deep seek的官key数据不好看是因为初次写入缓存的时候命中率太低。后续命中率基本稳定在95%及以上）
+| 改之后，DeepSeek 官方 | 整体 **86%**（含首轮冷启动），第 2 轮起 **95%+** |
+
+DeepSeek 整体被首轮冷启动拉低，正好印证「第一次要新建缓存」。
+
 具体两轮中转站的账单：
 
 | 输入 token | 缓存命中 | 命中率 | 这一轮总费用 |
@@ -44,7 +49,7 @@
 
 <img src="openrouter官方api命中详情.jpg" width="844" alt="OpenRouter GLM 96.5%">
 
-DeepSeek 官方（deepseek-flash）：12 次请求共 313,078 tokens，右图柱子里大半是缓存命中色。
+DeepSeek 官方（deepseek-flash）：12 次请求共 313,078 tokens，整体 86%（含首轮冷启动），第 2 轮起 95%+，右图柱子里大半是缓存命中色。
 
 <img src="deepseek官方命中率详情.jpg" width="844" alt="DeepSeek 官方">
 
