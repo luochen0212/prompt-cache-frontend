@@ -40,11 +40,11 @@
 
 换渠道、换模型照样命中，这才是「前端做对了」的证据。OpenRouter 上 GLM 5.3 Flash：24,933 输入命中 24,064（96.5%），成本 $0.000924。
 
-![OpenRouter GLM 96.5%](openrouter官方api命中详情.jpg)
+<img src="openrouter官方api命中详情.jpg" width="844" alt="OpenRouter GLM 96.5%">
 
 DeepSeek 官方（deepseek-flash）：12 次请求共 313,078 tokens，右图柱子里大半是缓存命中色。
 
-![DeepSeek 官方](deepseek官方命中率详情.jpg)
+<img src="deepseek官方命中率详情.jpg" width="844" alt="DeepSeek 官方">
 
 > ⚠️ **诚实声明**：「基本 95% 以上」不是 100% 保证。第一次冷启动要新建缓存；改系统提示词、增删工具、编辑旧消息会重建；缓存放太久会过期；走中转站时，多账号池子偶尔把你路由到另一个账号，那一轮会掉。教程里这些例外都写了，包括怎么判断锅在谁。
 
