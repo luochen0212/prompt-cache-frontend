@@ -36,15 +36,15 @@
 
 五万多 token 的上下文，一轮五厘钱。因为缓存读价大约只有普通输入价的 1/10 到 1/20——**命中率不是跑分，是真省钱，而且首 token 还快。**
 
-<img src="assets/gpt-98-4.jpg" width="420" alt="GPT 98.4% 命中"> <img src="assets/gpt-98-7.jpg" width="420" alt="GPT 98.7% 命中">
+<img src="中转站api命中率详情1.jpg" width="420" alt="GPT 98.4% 命中"> <img src="中转站api命中率详情2.jpg" width="420" alt="GPT 98.7% 命中">
 
 换渠道、换模型照样命中，这才是「前端做对了」的证据。OpenRouter 上 GLM 5.3 Flash：24,933 输入命中 24,064（96.5%），成本 $0.000924。
 
-![OpenRouter GLM 96.5%](assets/openrouter-glm-96-5.jpg)
+![OpenRouter GLM 96.5%](openrouter官方api命中详情.jpg)
 
 DeepSeek 官方（deepseek-flash）：12 次请求共 313,078 tokens，右图柱子里大半是缓存命中色。
 
-![DeepSeek 官方](assets/deepseek-official.jpg)
+![DeepSeek 官方](deepseek官方命中率详情.jpg)
 
 > ⚠️ **诚实声明**：「基本 95% 以上」不是 100% 保证。第一次冷启动要新建缓存；改系统提示词、增删工具、编辑旧消息会重建；缓存放太久会过期；走中转站时，多账号池子偶尔把你路由到另一个账号，那一轮会掉。教程里这些例外都写了，包括怎么判断锅在谁。
 
